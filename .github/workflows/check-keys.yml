@@ -1,0 +1,20 @@
+name: Проверка premium.txt
+
+on:
+  push:
+    paths: [premium.txt, scripts/check_keys.py]
+  pull_request:
+    paths: [premium.txt, scripts/check_keys.py]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Формат и дубли
+        shell: bash
+        run: python3 scripts/check_keys.py premium.txt | tee -a "$GITHUB_STEP_SUMMARY"
